@@ -63,6 +63,23 @@ nav ul {
   cursor: pointer;
 }
 
+.menu-btn {
+  background: transparent;
+  border: none;
+  padding: 0.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--title);
+}
+
+.menu-btn svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -118,6 +135,14 @@ nav ul {
   justify-content: flex-end;
 }
 
+.modal-close {
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
 .modal li a {
   font-size: 1.2rem;
   opacity: 0.9;
@@ -128,6 +153,7 @@ nav ul {
     opacity: 0;
     transform: scale(0.96);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -138,14 +164,26 @@ nav ul {
   nav {
     display: none;
   }
+
   .menu {
     display: inline-flex;
   }
+
   header {
     justify-content: space-between;
   }
+
   .theme-toggle {
     padding: 0.65rem 0.9rem;
     font-size: 0.9rem;
+  }
+
+  /* ensure modal covers and content is accessible on small screens */
+  .fixed {
+    padding: 1rem;
+  }
+
+  .modal {
+    width: min(480px, 96%);
   }
 }

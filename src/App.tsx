@@ -1,4 +1,4 @@
-import Contact from "./components/contact/Contact"
+
 import Footer from "./components/footer/Footer"
 import Header from "./components/header/Header"
 import Hero from "./components/hero/Hero"
@@ -55,7 +55,7 @@ function App() {
       <Footer />
 
       {true && (
-        <a href="#" className="arrow">
+        <a href="#hero" className="arrow" aria-label="Scroll to top">
           <BiArrowToTop size={20} color="darkblue" />
         </a>
       )}

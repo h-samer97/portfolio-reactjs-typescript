@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { FaHamburger } from 'react-icons/fa';
+import { FaBars } from 'react-icons/fa';
 import './Header.css';
 import { MdCancel } from 'react-icons/md';
 import { BiMoon, BiSun } from 'react-icons/bi';
 
 interface HeaderProps {
-  theme: 'light' | 'dark'
-  toggleTheme: () => void
+    theme: 'light' | 'dark'
+    toggleTheme: () => void
 }
 
 const Header = ({ theme, toggleTheme }: HeaderProps) => {
@@ -16,66 +16,68 @@ const Header = ({ theme, toggleTheme }: HeaderProps) => {
         <header>
 
             <div className="menu">
-                <FaHamburger onClick={() => {
-                    setShowModal(true);
-                }} size={26} />
+                <button
+                    className="menu-btn"
+                    aria-label="Open navigation menu"
+                    aria-expanded={showModal}
+                    onClick={() => setShowModal(true)}
+                >
+                    <FaBars size={24} />
+                </button>
             </div>
-        
+
             <nav>
                 <ul className='flex'>
                     <li>
-                        <a href="">about for me</a>
+                        <a href="#hero">about for me</a>
                     </li>
 
                     <li>
-                        <a href="">front-end projects</a>
+                        <a href="#projects">All Project Self Learning</a>
                     </li>
 
                     <li>
-                        <a href="">backend-end projects</a>
+                        <a href="/assets/h.samer97_CV.pdf" target="_blank" rel="noreferrer">View My CV</a>
                     </li>
 
-                    <li>
-                        <a href="">CCNA Repository Labs (.pkt)</a>
-                    </li>
                 </ul>
             </nav>
 
             <button className="theme-toggle" type="button" onClick={toggleTheme}>
-              {theme === 'light' ? <BiMoon size={20} /> : <BiSun size={20} />}
-              <span>{theme === 'light' ? 'Dark' : 'Light'} mode</span>
+                {theme === 'light' ? <BiMoon size={20} /> : <BiSun size={20} />}
+                <span>{theme === 'light' ? 'Dark' : 'Light'} mode</span>
             </button>
 
             {showModal && (
-                <div className="fixed">
-                    
-                    <ul className='modal'>
+                <div className="fixed" onClick={() => setShowModal(false)}>
 
-                         <li className='dir-btn'>
-                            <MdCancel onClick={() => {
-                            setShowModal(false);
-                            }} size={26} color='#999'  />
+                    <ul className='modal' onClick={(event) => event.stopPropagation()}>
+
+                        <li className='dir-btn'>
+                            <button
+                                className="modal-close"
+                                onClick={() => setShowModal(false)}
+                                aria-label="Close navigation menu"
+                            >
+                                <MdCancel size={26} color='#999' />
+                            </button>
                         </li>
                         <li>
-                        <a href="">about for me</a>
-                        </li>
-
-                        <li>
-                            <a href="">front-end projects</a>
-                        </li>
-
-                        <li>
-                            <a href="">backend-end projects</a>
+                            <a href="#hero" onClick={() => setShowModal(false)}>about for me</a>
                         </li>
 
                         <li>
-                            <a href="">CCNA Repository Labs (.pkt)</a>
+                            <a href="#projects" onClick={() => setShowModal(false)}>All Project Self Learning</a>
+                        </li>
+
+                        <li>
+                            <a href="/assets/h.samer97_CV.pdf" target="_blank" rel="noreferrer" onClick={() => setShowModal(false)}>View My CV</a>
                         </li>
 
                     </ul>
                 </div>
             )}
-        
+
         </header>
     );
 
