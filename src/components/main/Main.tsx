@@ -109,7 +109,7 @@ const Main = () => {
 
             <div className="cards-projects">
                 {filteredProjects.map((item, index) => {
-                    const isDeveloping = item.title === "Healthcare System";
+                    const isDeveloping = item.title === "";
                     return (
                         <div key={index} className={isDeveloping ? "card card-developing" : "card"}>
                             <img src={item.img} alt={item.title} />
